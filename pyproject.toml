@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "caldav-dingtalk"
+version = "0.1.0"
+description = "DingTalk CalDAV client — fetch / sync / export 钉钉日历 via CalDAV"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "MMiAmorAI" }]
+keywords = ["dingtalk", "caldav", "calendar", "钉钉", "ics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "requests>=2.31",
+    "icalendar>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/MMiAmorAI/caldav_dingtalk"
+Repository = "https://github.com/MMiAmorAI/caldav_dingtalk"
+Issues = "https://github.com/MMiAmorAI/caldav_dingtalk/issues"
+
+[project.scripts]
+dingtalk-calendar = "caldav_sync:main"
+
+[tool.hatch.build.targets.wheel]
+packages = []
+include = ["dingtalk_calendar.py", "caldav_sync.py"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "dingtalk_calendar.py",
+    "caldav_sync.py",
+    ".claude/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "pyproject.toml",
+    "requirements.txt",
+]
